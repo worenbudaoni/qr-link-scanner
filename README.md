@@ -1,4 +1,4 @@
-# 二维码链接扫描器（QR Code Link Scanner）
+# 二维码链接扫描器（QR Link Scanner）
 
 一款 Manifest V3 浏览器扩展：从图片、网页截图或手动框选的页面区域中识别二维码，提取其中的网址、URI 链接或文本，一键打开或复制。**全部解码在本地完成**，不上传图片、不联网、无账号、无统计追踪。
 
@@ -150,4 +150,4 @@ python scripts/package.py
 
 ## English Overview
 
-**QR Code Link Scanner** is a Manifest V3 browser extension that decodes QR codes from uploaded/pasted images, screenshots of the active tab, a user-dragged screen region, or right-clicked web images. It classifies the payload (URL / URI / plain text) and lets you open or copy it in one click. All decoding happens locally via the bundled jsQR library — no remote code, no accounts, no tracking, and no data leaves the device. Includes Node unit tests and 32 headless-Chrome E2E checks.
+**QR Link Scanner** is a Manifest V3 browser extension that decodes QR codes from uploaded/pasted images, screenshots of the active tab, a user-dragged screen region, or right-clicked web images. It classifies the payload (URL / URI / plain text) and lets you open or copy it in one click. All decoding happens locally via the bundled jsQR library — no remote code, no accounts, no tracking, and no data leaves the device. Includes Node unit tests and 32 headless-Chrome E2E checks.
