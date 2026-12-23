@@ -4,6 +4,10 @@
 
 适用于 Chrome / Edge 116 及以上版本（Chromium MV3）。
 
+<p align="center">
+  <img src="assets/preview.png" alt="二维码链接扫描器：扫一下，链接即得——弹窗中显示识别出的链接结果与最近记录">
+</p>
+
 ## 功能特性
 
 - **四种入口**
@@ -76,6 +80,7 @@ qr-link-scanner/
 │  └─ THIRD_PARTY_NOTICES.txt  # 第三方许可声明
 ├─ tests/                      # 单元测试与端到端测试（Node + puppeteer-core）
 ├─ scripts/package.py          # 打开发布包 dist/qr-link-scanner-<version>.zip
+├─ assets/preview.png          # README 简介图
 ├─ .github/workflows/ci.yml    # CI：解码单元测试 + 打包校验
 ├─ LICENSE                     # MIT（jsQR 为 Apache-2.0，见 THIRD_PARTY_NOTICES.txt）
 └─ README.md
