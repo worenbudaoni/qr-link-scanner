@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二维码链接扫描器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.3"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.3"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.3"></rect>
+          <path d="M14.5 14.5h3v3h-3zM20.5 14.5v3M14.5 20.5h3M20.5 20.5v-1.5"></path>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <h1>二维码链接扫描器</h1>
+        <p>识别图片、网页截图中的二维码，一键提取链接</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="quick-actions" aria-label="快捷扫描">
+        <button id="scanTabBtn" class="tile tile-primary" type="button">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-title">扫描当前页面</span>
+            <span class="tile-sub">截图识别本页二维码</span>
+          </span>
+        </button>
+
+        <button id="regionBtn" class="tile" type="button">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+              <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+            </svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-title">框选区域</span>
+            <span class="tile-sub">在页面上拖选二维码</span>
+          </span>
+        </button>
+      </section>
+
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="选择、拖入或粘贴图片">
+        <input id="fileInput" type="file" accept="image/*" hidden>
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+            <circle cx="8.5" cy="9.5" r="1.6"></circle>
+            <path d="M21 15.5l-4.5-4.2L7 20"></path>
+          </svg>
+        </span>
+        <div class="dz-text">
+          <div class="dz-title">拖入图片、点击选择，或按 Ctrl+V 粘贴截图</div>
+          <div class="dz-sub">支持 PNG / JPG / WebP / BMP 等常见图片格式</div>
+        </div>
+      </div>
+
+      <div id="statusRow" class="status" hidden aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="statusText">正在识别…</span>
+      </div>
+
+      <section id="resultPanel" class="panel result" hidden aria-live="polite"></section>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <h2>最近记录</h2>
+          <button id="clearHistoryBtn" class="link-btn" type="button" hidden>清空</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="foot">提示：在网页图片上点右键 → “识别图片中的二维码”</footer>
+  </div>
+
+  <script src="lib/jsQR.js"></script>
+  <script src="decoder.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

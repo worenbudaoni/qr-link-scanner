@@ -1,0 +1,15 @@
+{
+  "name": "qr-link-scanner-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Decoder unit tests and headless Chrome E2E tests for QR Link Scanner",
+  "scripts": {
+    "test:decoder": "node test-decoder.js",
+    "test:e2e": "node e2e.js"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^26.3.0",
+    "qrcode": "^1.5.4"
+  }
+}
