@@ -4,8 +4,8 @@
 
 适用于 Chrome / Edge 116 及以上版本（Chromium MV3）。
 
-<p align="center">
-  <img src="assets/preview.png" alt="二维码链接扫描器：扫一下，链接即得——弹窗中显示识别出的链接结果与最近记录">
+<p align="center">  
+  <img src="assets/preview.png" alt="二维码链接扫描器：扫一下，链接即得——弹窗中显示识别出的链接结果与最近记录">  
 </p>
 
 ## 功能特性
@@ -41,13 +41,13 @@
 
 ## 权限说明
 
-| 权限 | 用途 |
-| --- | --- |
+| 权限                             | 用途                                                                                                          |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | `host_permissions: <all_urls>` | 用户主动操作时：① 用 `chrome.tabs.captureVisibleTab` 截取当前标签页；② 右键图片识别时读取该图片像素（图片可能托管在 CDN 等不同域名）；③ 向当前页面注入框选遮罩与结果卡片。 |
-| `scripting` | 在用户主动点击后，向当前标签页注入 `content/content.js`。 |
-| `storage` | `chrome.storage.local` 保存最近 10 条结果；`chrome.storage.session` 临时保存最近一次结果用于恢复显示。均仅保存在本地。 |
-| `contextMenus` | 添加图片右键菜单项「识别图片中的二维码」。 |
-| `clipboardWrite` | 仅在用户点击「复制」时写入剪贴板。 |
+| `scripting`                    | 在用户主动点击后，向当前标签页注入 `content/content.js`。                                                                     |
+| `storage`                      | `chrome.storage.local` 保存最近 10 条结果；`chrome.storage.session` 临时保存最近一次结果用于恢复显示。均仅保存在本地。                       |
+| `contextMenus`                 | 添加图片右键菜单项「识别图片中的二维码」。                                                                                       |
+| `clipboardWrite`               | 仅在用户点击「复制」时写入剪贴板。                                                                                           |
 
 - 扩展不收集、不出售、不共享任何用户数据；不包含统计、广告或第三方 SDK。
 - 页面上的截图与图片只在内存中解码，识别后即释放；不保存原图。
